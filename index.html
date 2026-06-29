@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spotify Wrapper Simulator</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Google Fonts: Inter and Playfair Display for that premium serif title look -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+  <!-- Dynamic blurred background -->
+  <div class="dynamic-bg" id="dynamicBg"></div>
+  <div class="bg-overlay"></div>
+
+  <div class="phone-frame">
+    <!-- Screen 1: Music Player -->
+    <div class="screen active" id="playerScreen">
+      <!-- Glassmorphic Card Container -->
+      <div class="glass-card">
+        <!-- Mac-style dot decorations -->
+        <div class="card-header">
+          <div class="dots-container">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </div>
+        </div>
+
+        <!-- Album Cover Wrapper with Purple Border -->
+        <div class="cover-wrapper">
+          <img src="" alt="Cover Art" class="cover-image" id="playerCover">
+        </div>
+
+        <!-- Song Metadata -->
+        <div class="metadata-row">
+          <div class="song-details">
+            <h1 class="song-title" id="playerTitle">WONDERWALL</h1>
+            <p class="song-artist" id="playerArtist">Oasis</p>
+          </div>
+        </div>
+
+        <!-- Interaction Bar (Heart & Toggle to Lyrics) -->
+        <div class="interaction-bar">
+          <button class="icon-btn" id="likeBtn" aria-label="Me gusta">
+            <svg class="heart-icon" viewBox="0 0 24 24" width="24" height="24">
+              <path
+                d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+          </button>
+          <button class="icon-btn" id="lyricsToggleBtn" aria-label="Ver Letras">
+            <!-- Lyrics List Menu Icon -->
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="8" y1="6" x2="21" y2="6"></line>
+              <line x1="8" y1="12" x2="21" y2="12"></line>
+              <line x1="8" y1="18" x2="21" y2="18"></line>
+              <line x1="3" y1="6" x2="3.01" y2="6"></line>
+              <line x1="3" y1="12" x2="3.01" y2="12"></line>
+              <line x1="3" y1="18" x2="3.01" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Progress Slider -->
+        <div class="progress-container">
+          <div class="progress-bar-wrapper">
+            <input type="range" class="progress-bar" id="progressBar" min="0" max="100" value="0">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <div class="time-display">
+            <span id="currentTime">0:00</span>
+            <span id="totalTime">0:00</span>
+          </div>
+        </div>
+
+        <!-- Player Controls -->
+        <div class="controls-row">
+          <button class="icon-btn control-main" id="prevBtn">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+              <polygon points="19 20 9 12 19 4 19 20"></polygon>
+              <line x1="5" y1="5" x2="5" y2="19" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line>
+            </svg>
+          </button>
+          <button class="play-btn" id="playBtn">
+            <svg class="play-icon" viewBox="0 0 24 24" width="30" height="30" fill="currentColor">
+              <polygon points="5 3 19 12 5 21 5 3" id="playIconPath"></polygon>
+            </svg>
+          </button>
+          <button class="icon-btn control-main" id="nextBtn">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+              <polygon points="5 4 15 12 5 20 5 4"></polygon>
+              <line x1="19" y1="5" x2="19" y2="19" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Screen 2: Lyrics Screen -->
+    <div class="screen" id="lyricsScreen">
+      <!-- Fullscreen Purple Border / Frame style matching layout 2 -->
+      <div class="lyrics-container">
+        <!-- Floating Back to Player Button -->
+        <button class="back-btn" id="lyricsBackBtn" aria-label="Volver al Reproductor">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+        </button>
+
+        <div class="lyrics-header">
+          <span class="lyrics-song-title" id="lyricsTitle">Wonderwall</span>
+          <span class="lyrics-song-artist" id="lyricsArtist">Oasis</span>
+        </div>
+
+        <!-- Scrolling Lyrics Container -->
+        <div class="lyrics-scroll-area" id="lyricsScrollArea">
+          <!-- Lyrics will be dynamically injected here -->
+        </div>
+
+        <!-- Lyrics Bottom Controls -->
+        <div class="lyrics-footer">
+          <!-- Progress slider for lyrics view -->
+          <div class="progress-container">
+            <div class="progress-bar-wrapper">
+              <input type="range" class="progress-bar" id="lyricsProgressBar" min="0" max="100" value="0">
+              <div class="progress-fill" id="lyricsProgressFill"></div>
+            </div>
+            <div class="time-display">
+              <span id="lyricsCurrentTime">0:00</span>
+              <span id="lyricsTotalTime">0:00</span>
+            </div>
+          </div>
+
+          <div class="lyrics-controls-row">
+            <button class="icon-btn control-sub" id="lyricsShuffleBtn">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="16 3 21 3 21 8"></polyline>
+                <line x1="4" y1="20" x2="21" y2="3"></line>
+                <polyline points="21 16 21 21 16 21"></polyline>
+                <line x1="15" y1="15" x2="21" y2="21"></line>
+                <line x1="4" y1="4" x2="9" y2="9"></line>
+              </svg>
+            </button>
+            <button class="icon-btn control-main" id="lyricsPrevBtn">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+                <polygon points="19 20 9 12 19 4 19 20"></polygon>
+                <line x1="5" y1="5" x2="5" y2="19" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line>
+              </svg>
+            </button>
+            <button class="play-btn" id="lyricsPlayBtn">
+              <svg class="play-icon" viewBox="0 0 24 24" width="30" height="30" fill="currentColor">
+                <polygon points="5 3 19 12 5 21 5 3" id="lyricsPlayIconPath"></polygon>
+              </svg>
+            </button>
+            <button class="icon-btn control-main" id="lyricsNextBtn">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+                <polygon points="5 4 15 12 5 20 5 4"></polygon>
+                <line x1="19" y1="5" x2="19" y2="19" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                </line>
+              </svg>
+            </button>
+            <button class="icon-btn control-sub" id="lyricsRepeatBtn">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="17 1 21 5 17 9"></polyline>
+                <path d="M3 11V9a4 4 0 0 1 4-4h14M7 23 3 19 7 15"></path>
+                <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Audio element (can be dynamically bound to MP3 file if provided) -->
+  <audio id="audioElement"></audio>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
